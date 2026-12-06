@@ -20,6 +20,19 @@
   padding: 25px;
   border-bottom: 1px solid #e2e8f0;
 }
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary, #ff5e0e);
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+.backLink:hover {
+  text-decoration: underline;
+}
 .cardHeader h1 {
   font-size: 1.8rem;
   color: #1e293b;
@@ -119,8 +132,23 @@
 .success {
   background-color: #dcfce7;
   color: #166534;
-  padding: 15px;
+  padding: 20px;
   border-radius: 8px;
   text-align: center;
   font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.backBtn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #166534;
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.95rem;
 }

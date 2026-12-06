@@ -1,6 +1,8 @@
 "use client";
+import Link from 'next/link';
 import { useRouter, useParams } from 'next/navigation';
 import React, { useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 
 import api from "@/api";
 import toast from 'react-hot-toast';
@@ -25,6 +27,16 @@ const ReportIssuePage = () => {
     const [success, setSuccess] = useState('');
     const router = useRouter();
 
+    const goBackToQuestion = () => {
+        if (typeof window !== 'undefined' && window.history.length > 1) {
+            router.back();
+        } else if (questionId) {
+            router.push(`/question/${questionId}`);
+        } else {
+            router.push('/questions');
+        }
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         if (!selectedIssue) {
@@ -46,9 +58,7 @@ const ReportIssuePage = () => {
             });
             setSuccess('Thank you! Your report has been submitted. We will review it shortly.');
             toast.success('Report submitted successfully!');
-            setTimeout(() => {
-                router.push(-1); // Go back to the previous page
-            }, 3000);
+            setTimeout(goBackToQuestion, 2500);
         } catch (err) {
             setError('Failed to submit report. Please try again later.');
             toast.error('Submission failed.');
@@ -61,12 +71,24 @@ const ReportIssuePage = () => {
         <div className={styles.pageContainer}>
             <div className={styles.card}>
                 <div className={styles.cardHeader}>
+                    {questionId && (
+                        <Link href={`/question/${questionId}`} className={styles.backLink}>
+                            <ArrowLeft size={16} /> Back to Question
+                        </Link>
+                    )}
                     <h1>Report an Issue</h1>
                     <p>Help us improve by selecting the type of problem you found.</p>
                 </div>
                 <div className={styles.cardBody}>
                     {success ? (
-                        <p className={styles.success}>{success}</p>
+                        <div className={styles.success}>
+                            <p>{success}</p>
+                            {questionId && (
+                                <Link href={`/question/${questionId}`} className={styles.backBtn}>
+                                    Return to Question
+                                </Link>
+                            )}
+                        </div>
                     ) : (
                         <form onSubmit={handleSubmit}>
                             {error && <p className={styles.error}>{error}</p>}

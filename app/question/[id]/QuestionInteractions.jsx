@@ -16,6 +16,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
+import { Flag } from 'lucide-react';
 import ServerMathContent from '@/components/ServerMathContent';
 /* PERF: Removed dead reRenderMathJax import — KaTeX is server-rendered, no client re-rendering needed */
 import styles from './SingleQuestionPage.module.css';
@@ -243,6 +244,16 @@ export default function QuestionInteractions({
             <ReactPlayer src={formatVideoURL(question.videoURL)} width="100%" height="100%" controls />
           </div>
         </section>
+      )}
+
+      {/* ── Report Issue Link ── */}
+      {question?._id && (
+        <div className={styles.reportSection}>
+          <Link href={`/report-issue/${question._id}`} className={styles.reportLink}>
+            <Flag size={15} aria-hidden="true" />
+            <span>Report an issue with this question</span>
+          </Link>
+        </div>
       )}
     </>
   );

@@ -323,6 +323,35 @@
   margin-top: 20px;
 }
 
+.reportSection {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.reportLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: #fff;
+  transition: all 0.2s ease;
+}
+
+.reportLink:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: #fef2f2;
+}
+
 /* Sidebar Related */
 .sidebarBlock {
   background: #fff;
