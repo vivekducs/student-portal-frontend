@@ -31,17 +31,53 @@ const PYQResourcesPage = ({ localPdfs = [], dynamicResources = {} }) => {
     console.log('Local PDFs count:', localPdfs.length);
   }, [dynamicResources, localPdfs]);
 
-  // Load recently viewed from localStorage
+  // Load recently viewed from localStorage (and self-heal legacy filename-based slugs)
   useEffect(() => {
     const saved = localStorage.getItem('recently-viewed-pdfs');
-    if (saved) {
-      try {
-        setRecentlyViewed(JSON.parse(saved));
-      } catch (e) {
-        console.error('Failed to parse recently viewed', e);
+    if (!saved) return;
+
+    try {
+      const parsed = JSON.parse(saved);
+      if (!Array.isArray(parsed)) return;
+
+      let changed = false;
+      const normalized = parsed
+        .map((item) => {
+          if (!item) return null;
+          const match = localPdfs.find(
+            (p) =>
+              p.slug === item.slug ||
+              p.name === item.name ||
+              p.fileName === item.slug ||
+              encodeURIComponent(p.fileName) === item.slug ||
+              p.fileName === decodeURIComponent(item.slug || '')
+          );
+          if (match) {
+            if (match.slug !== item.slug) changed = true;
+            return { ...item, slug: match.slug, name: item.name || match.name };
+          }
+          // Fallback: if localPdfs is empty, still clean up raw .pdf filename slugs
+          if (item.slug && /\.pdf$/i.test(decodeURIComponent(item.slug))) {
+            changed = true;
+            const fixedSlug = decodeURIComponent(item.slug)
+              .replace(/\.[^/.]+$/, '')
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, '-')
+              .replace(/^-+|-+$/g, '');
+            return { ...item, slug: fixedSlug };
+          }
+          return item;
+        })
+        .filter((item) => item && item.slug);
+
+      if (changed) {
+        localStorage.setItem('recently-viewed-pdfs', JSON.stringify(normalized));
       }
+      setRecentlyViewed(normalized);
+    } catch (e) {
+      console.error('Failed to parse recently viewed', e);
     }
-  }, []);
+  }, [localPdfs]);
 
   // Extremely direct exam lookup logic, robust against double-encoding
   let decodedExamName = examName || "";

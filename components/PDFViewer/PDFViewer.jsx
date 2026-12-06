@@ -16,7 +16,7 @@ if (typeof window !== 'undefined') {
   pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 }
 
-const PDFViewer = ({ pdfUrl, title }) => {
+const PDFViewer = ({ pdfUrl, title, slug }) => {
 
   const [numPages, setNumPages] = useState(null);
   const [pageNumber, setPageNumber] = useState(1);
@@ -37,9 +37,6 @@ const PDFViewer = ({ pdfUrl, title }) => {
         // Subtract padding (32px = 1rem * 2)
         const width = scrollAreaRef.current.clientWidth - 32;
         setContainerWidth(width);
-        
-        // Default to 1.0 (fit width) for all devices
-        setScale(1.0);
       }
     };
 
@@ -51,7 +48,15 @@ const PDFViewer = ({ pdfUrl, title }) => {
 // Save to recently viewed
 useEffect(() => {
   if (pdfUrl && title) {
-    const slug = pdfUrl.split('/').pop();
+    const resolvedSlug =
+      slug ||
+      decodeURIComponent(pdfUrl.split('/').pop() || '')
+        .replace(/\.[^/.]+$/, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    if (!resolvedSlug) return;
+
     const saved = localStorage.getItem('recently-viewed-pdfs');
     let recent = [];
     if (saved) {
@@ -60,15 +65,17 @@ useEffect(() => {
       } catch (e) { }
     }
 
-    // Remove if already exists and add to front
-    recent = recent.filter(item => item.slug !== slug);
-    recent.unshift({ slug, name: title, date: new Date().toISOString() });
+    // Remove if already exists (by canonical slug, legacy filename slug, or title) and add to front
+    recent = recent.filter(
+      (item) => item && item.slug !== resolvedSlug && item.name !== title
+    );
+    recent.unshift({ slug: resolvedSlug, name: title, date: new Date().toISOString() });
 
     // Limit to 4 items
     recent = recent.slice(0, 4);
     localStorage.setItem('recently-viewed-pdfs', JSON.stringify(recent));
   }
-}, [pdfUrl, title]);
+}, [pdfUrl, title, slug]);
 
 // Handle intersection observer to update page number on scroll
 useEffect(() => {

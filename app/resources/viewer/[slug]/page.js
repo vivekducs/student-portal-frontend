@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 import { getPdfBySlug, getAllPdfs } from '@/utils/pdf';
 import PDFViewer from '@/components/PDFViewer/PDFViewerWrapper';
 import Link from 'next/link';
-import { ArrowLeft, Home, Share2 } from 'lucide-react';
+import { ArrowLeft, Home } from 'lucide-react';
+import ShareResourceButton from './ShareResourceButton';
 import styles from './ResourceViewerPage.module.css';
 
 export const revalidate = 86400; // 24 hours ISR
@@ -74,15 +75,13 @@ export default async function ResourcePage({ params }) {
         </div>
         <h1 className={styles.documentTitle}>{pdf.name}</h1>
         <div className={styles.actions}>
-          <button className={styles.shareBtn} title="Share Resource">
-            <Share2 size={18} />
-          </button>
+          <ShareResourceButton title={pdf.name} />
         </div>
       </div>
 
       {/* PDF Viewer Component */}
       <div className={styles.viewerWrapper}>
-        <PDFViewer pdfUrl={pdfUrl} title={pdf.name} />
+        <PDFViewer pdfUrl={pdfUrl} title={pdf.name} slug={pdf.slug} />
       </div>
 
       {/* Footer / Mobile Hint */}

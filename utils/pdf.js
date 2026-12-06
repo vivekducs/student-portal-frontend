@@ -86,7 +86,7 @@ export async function getAllPdfs() {
   const allResources = [];
   
   if (fs.existsSync(PDF_DIRECTORY)) {
-    const files = fs.readdirSync(PDF_DIRECTORY).filter(file => file.endsWith('.pdf'));
+    const files = fs.readdirSync(PDF_DIRECTORY).filter(file => file.toLowerCase().endsWith('.pdf'));
     files.forEach(file => {
       const name = file.replace(/\.[^/.]+$/, "");
       const slug = generateSlug(file);
@@ -106,7 +106,19 @@ export async function getAllPdfs() {
 
 export async function getPdfBySlug(slug) {
   const allPdfs = await getAllPdfs();
-  return allPdfs.find(pdf => pdf.slug === slug);
+  const exact = allPdfs.find(pdf => pdf.slug === slug);
+  if (exact) return exact;
+
+  // Fallback for legacy encoded filename slugs (e.g. from older localStorage entries)
+  try {
+    const decoded = decodeURIComponent(slug);
+    const normalizedSlug = generateSlug(decoded);
+    return allPdfs.find(
+      pdf => pdf.slug === normalizedSlug || pdf.fileName === decoded || pdf.fileName === slug
+    );
+  } catch {
+    return undefined;
+  }
 }
 
 export function getPdfPath(fileName) {
