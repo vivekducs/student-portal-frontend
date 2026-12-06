@@ -18,6 +18,7 @@ const formatVideoURL = (url) => {
 };
 
 import api from "@/api";
+import toast from 'react-hot-toast';
 import useMathJax from '@/hooks/useMathJax';
 import Breadcrumb from '@/components/Breadcrumb';
 import styles from "./SinglePostPage.module.css";
@@ -371,7 +372,14 @@ export default function SinglePostPage({ initialPost, initialRecentPosts, initia
               type="button"
               className={`${styles.social} ${styles.copy}`}
               aria-label="Copy link"
-              onClick={() => navigator.clipboard.writeText(pageUrl)}
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(pageUrl);
+                  toast.success('Article link copied!');
+                } catch {
+                  toast.error('Failed to copy link.');
+                }
+              }}
             >
               <FaLink />
             </button>

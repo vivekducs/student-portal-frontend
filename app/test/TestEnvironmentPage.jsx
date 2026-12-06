@@ -132,19 +132,18 @@ const TestEnvironmentPage = () => {
 
   // Timer logic
   useEffect(() => {
-    if (!isTestStarted || isTestSubmitted || timeLeft <= 0 || isReviewMode) return;
+    if (!isTestStarted || isTestSubmitted || isReviewMode || timeLeft <= 0) return;
     const interval = setInterval(() => {
-      setTimeLeft(prev => {
-        if (prev <= 1) {
-          clearInterval(interval);
-          submitTest();
-          return 0;
-        }
-        return prev - 1;
-      });
+      setTimeLeft((prev) => (prev <= 1 ? 0 : prev - 1));
     }, 1000);
     return () => clearInterval(interval);
-  }, [isTestStarted, isTestSubmitted, timeLeft, isReviewMode]);
+  }, [isTestStarted, isTestSubmitted, isReviewMode, timeLeft]);
+
+  useEffect(() => {
+    if (isTestStarted && !isTestSubmitted && !isReviewMode && timeLeft === 0 && questions.length > 0) {
+      submitTest();
+    }
+  }, [isTestStarted, isTestSubmitted, isReviewMode, timeLeft, questions.length, submitTest]);
 
   const startTest = () => {
     setIsTestStarted(true);
@@ -279,7 +278,10 @@ const TestEnvironmentPage = () => {
 
     questions.forEach((q, idx) => {
       const userAns = answers[idx];
-      const correctAns = q.correctOption;
+      const correctOptionIdx = Array.isArray(q.options)
+        ? q.options.findIndex((opt) => opt?.isCorrect)
+        : -1;
+      const correctAns = correctOptionIdx >= 0 ? correctOptionIdx : q.correctOption;
       
       if (userAns === undefined) {
         unattempted++;
@@ -287,9 +289,8 @@ const TestEnvironmentPage = () => {
         correct++;
         if ((examName || '').toUpperCase() === 'NIMCET') {
           const sub = (q.subject || '').toUpperCase();
-          if (sub === 'MATHEMATICS') score += 12;
-          else if (sub === 'COMPUTER') score += 6;
-          else if (sub === 'ENGLISH') score += 4;
+          if (sub.includes('MATH')) score += 12;
+          else if (sub.includes('ENGLISH')) score += 4;
           else score += 6;
         } else {
           score += (EXAM_CONFIGS[(examName || '').toUpperCase()]?.correct || 1);
@@ -298,9 +299,8 @@ const TestEnvironmentPage = () => {
         incorrect++;
         if ((examName || '').toUpperCase() === 'NIMCET') {
           const sub = (q.subject || '').toUpperCase();
-          if (sub === 'MATHEMATICS') score -= 3;
-          else if (sub === 'COMPUTER') score -= 1.5;
-          else if (sub === 'ENGLISH') score -= 1;
+          if (sub.includes('MATH')) score -= 3;
+          else if (sub.includes('ENGLISH')) score -= 1;
           else score -= 1.5;
         } else {
           score += (EXAM_CONFIGS[(examName || '').toUpperCase()]?.incorrect || 0);
@@ -315,9 +315,8 @@ const TestEnvironmentPage = () => {
      if ((examName || '').toUpperCase() === 'NIMCET') {
         return questions.reduce((acc, q) => {
           const sub = (q.subject || '').toUpperCase();
-          if (sub === 'MATHEMATICS') return acc + 12;
-          if (sub === 'COMPUTER') return acc + 6;
-          if (sub === 'ENGLISH') return acc + 4;
+          if (sub.includes('MATH')) return acc + 12;
+          if (sub.includes('ENGLISH')) return acc + 4;
           return acc + 6;
         }, 0).toString();
      }
@@ -530,9 +529,9 @@ const TestEnvironmentPage = () => {
                   <MathPreview latexString={fullQuestions[currentIndex]?.questionText || questions[currentIndex]?.questionText} />
                 </div>
 
-                {(fullQuestions[currentIndex]?.questionImage || questions[currentIndex]?.questionImage) && (
+                {(fullQuestions[currentIndex]?.questionImageURL || questions[currentIndex]?.questionImageURL || fullQuestions[currentIndex]?.questionImage || questions[currentIndex]?.questionImage) && (
                   <div className={styles.qImage}>
-                    <img src={fullQuestions[currentIndex]?.questionImage || questions[currentIndex].questionImage} alt="Question" />
+                    <img src={fullQuestions[currentIndex]?.questionImageURL || questions[currentIndex]?.questionImageURL || fullQuestions[currentIndex]?.questionImage || questions[currentIndex].questionImage} alt="Question" />
                   </div>
                 )}
 

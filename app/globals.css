@@ -8,6 +8,7 @@
   --secondary: #FFB800; /* Golden Yellow */
   --secondary-rgb: 255, 184, 0;
   --accent: #FF3D00;
+  --success: #16A34A;
   
   /* Modern Gradients */
   --grad-main: linear-gradient(135deg, #FF5E0E 0%, #FFB800 100%);
@@ -34,6 +35,7 @@
   --radius-xl: 28px;
   --radius-lg: 18px;
   --radius-md: 12px;
+  --radius-pill: 9999px;
 
   /* Layout */
   --header-height: 72px;
