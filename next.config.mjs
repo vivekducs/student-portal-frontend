@@ -2,7 +2,14 @@
 const nextConfig = {
   output: 'standalone',
   images: {
-    unoptimized: true,
+    remotePatterns: [
+      { protocol: 'https', hostname: '**.r2.dev' },
+      { protocol: 'https', hostname: 'res.cloudinary.com' },
+      { protocol: 'https', hostname: 'question.maarula.in' },
+      { protocol: 'https', hostname: '**.maarula.in' },
+    ],
+    formats: ['image/avif', 'image/webp'],
+    dangerouslyAllowSVG: true,
   },
   transpilePackages: ['react-pdf', 'pdfjs-dist'],
   /* PERF: Tree-shake icon libraries — only include used icons in bundle */
