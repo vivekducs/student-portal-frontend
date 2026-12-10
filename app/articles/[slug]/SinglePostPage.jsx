@@ -18,6 +18,7 @@ const formatVideoURL = (url) => {
 };
 
 import api from "@/api";
+import SmartImage from '@/components/SmartImage';
 import toast from 'react-hot-toast';
 import useMathJax from '@/hooks/useMathJax';
 import Breadcrumb from '@/components/Breadcrumb';
@@ -250,14 +251,14 @@ export default function SinglePostPage({ initialPost, initialRecentPosts, initia
 
       {post.featuredImage && (
         <figure className={styles.heroFigure}>
-          <img
+          <SmartImage
             src={post.featuredImage}
             alt={post.title}
-            loading="eager"
-            decoding="async"
-            fetchPriority="high"
-            width="920"
-            height="518"
+            priority
+            width={920}
+            height={518}
+            sizes="(max-width: 768px) 100vw, 920px"
+            style={{ width: '100%', height: 'auto' }}
           />
           {post.imageCaption && <figcaption>{post.imageCaption}</figcaption>}
         </figure>
@@ -392,10 +393,13 @@ export default function SinglePostPage({ initialPost, initialRecentPosts, initia
               <div className={styles.relatedGrid}>
                 {relatedPosts.map(rel => (
                   <Link href={`/articles/${rel.slug}`} key={rel._id} className={styles.relatedCard}>
-                    <img 
-                      src={rel.featuredImage || FALLBACK_IMAGE} 
-                      alt={rel.title} 
+                    <SmartImage
+                      src={rel.featuredImage || FALLBACK_IMAGE}
+                      alt={rel.title}
                       className={styles.relatedCardImage}
+                      width={600}
+                      height={338}
+                      sizes="(max-width: 768px) 100vw, 350px"
                       loading="lazy"
                     />
                     <div className={styles.relatedCardContent}>

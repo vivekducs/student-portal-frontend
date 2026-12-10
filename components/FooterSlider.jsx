@@ -1,5 +1,6 @@
 "use client";
 import React from 'react';
+import SmartImage from './SmartImage';
 import styles from './FooterSlider.module.css';
 import { students } from '@/data/students';
 
@@ -17,10 +18,13 @@ const FooterSlider = () => {
           {allImages.map((student, index) => (
             <div className={styles.slide} key={`${student.id}-${index}`}>
               <div className={styles.imageWrapper}>
-                <img
+                <SmartImage
                   src={student.photoUrl}
                   alt={student.name}
                   className={styles.studentImage}
+                  width={140}
+                  height={140}
+                  sizes="140px"
                   loading="lazy"
                 />
                 <div className={styles.overlay}>

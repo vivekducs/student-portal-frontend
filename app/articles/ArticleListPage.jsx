@@ -4,6 +4,7 @@ import {  useSearchParams , useRouter } from 'next/navigation';
 import React, { useState, useEffect } from 'react';
 
 import api from "@/api";
+import SmartImage from '@/components/SmartImage';
 import Breadcrumb from '@/components/Breadcrumb';
 import { ChevronLeft, ChevronRight, BookOpen, Target, FileText, Info } from 'lucide-react';
 import styles from "./ArticleListPage.module.css";
@@ -170,14 +171,14 @@ const ArticleListPage = ({ initialPosts, initialTotalPosts, initialTotalPages })
               aria-label={`Read: ${featured.title}`}
             >
               <figure className={styles.featuredMedia}>
-                <img
+                <SmartImage
                   src={featured.featuredImage || FALLBACK_IMAGE}
                   alt={featured.title}
                   className={styles.featuredImage}
                   loading="lazy"
-                  decoding="async"
-                  width="1200"
-                  height="630"
+                  width={1200}
+                  height={630}
+                  sizes="(max-width: 768px) 100vw, 600px"
                 />
               </figure>
               <div className={styles.featuredContent}>
@@ -199,14 +200,14 @@ const ArticleListPage = ({ initialPosts, initialTotalPosts, initialTotalPages })
                   aria-label={`Read: ${post.title}`}
                 >
                   <div className={styles.cardImageContainer}>
-                    <img
+                    <SmartImage
                       src={post.featuredImage || FALLBACK_IMAGE}
                       alt={post.title}
                       className={styles.cardImage}
                       loading="lazy"
-                      decoding="async"
-                      width="600"
-                      height="338"
+                      width={600}
+                      height={338}
+                      sizes="(max-width: 768px) 100vw, 400px"
                     />
                   </div>
                   <div className={styles.postContent}>
