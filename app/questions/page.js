@@ -30,9 +30,12 @@ export async function generateMetadata({ searchParams }) {
   const filterDesc = descBits.length ? `Filtered by ${descBits.join(', ')}. ` : '';
   const description = `Practice 17 years of MCA entrance PYQs (NIMCET, CUET PG & more) with detailed solutions and video explanations across Mathematics, Computer Science, English, Logical Reasoning, and Aptitude. ${filterDesc}Search and filter to prepare smarter.`;
 
-  // Fix H5: Canonical should always be the base URL to avoid infinite URL variants
-  const canonicalUrl = `https://question.maarula.in/questions`;
-  const image = "https://question.maarula.in/og/maarula-question-bank.png";
+  // Canonicalize base /questions or clean exam hub URLs; avoid infinite query permutations
+  const hasOnlyExamFilter = Boolean(exam && !subject && !year && !search && page <= 1);
+  const canonicalUrl = hasOnlyExamFilter
+    ? `https://question.maarula.in/questions?exam=${encodeURIComponent(exam)}`
+    : `https://question.maarula.in/questions`;
+  const image = "https://question.maarula.in/maarulalogo.png";
 
   return {
     title,
@@ -87,12 +90,68 @@ export default async function Page({ params, searchParams }) {
     ],
   };
 
+  const webPageLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "MCA Entrance PYQ Question Bank",
+    "url": "https://question.maarula.in/questions",
+    "description": "Practice 17+ years of MCA entrance PYQs (NIMCET, CUET PG, JAMIA, MAH-CET, AMU, VITMEE) with step-by-step LaTeX and video solutions.",
+    "isPartOf": { "@type": "WebSite", "name": "Mathem Solvex", "url": "https://question.maarula.in" },
+  };
+
+  const itemListLd = initialQuestions.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": initialQuestions.slice(0, 20).map((q, idx) => ({
+      "@type": "ListItem",
+      "position": idx + 1 + (page - 1) * 10,
+      "url": `https://question.maarula.in/question/${q._id}`,
+      "name": (q.questionText || "Question").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 120),
+    })),
+  } : null;
+
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are these questions updated for the latest NIMCET/CUET PG pattern?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We continuously update question tags and solutions to reflect the latest pattern and syllabus.",
+        },
+      },
+      {
+        "@type": "Question",
+        "name": "Do all questions have solutions or videos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "All listed questions include detailed step-by-step solutions, and many also include short video explanations.",
+        },
+      },
+      {
+        "@type": "Question",
+        "name": "Can I filter by subject or specific topics?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use the filters for exam and subject, and the search box for topics, keywords, or formula names.",
+        },
+      },
+    ],
+  };
+
   const pageStr = resolvedSearchParams.page || '1';
   const page = parseInt(pageStr, 10);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd) }} />
+      {itemListLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
+      )}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <ClientComp 
         params={resolvedParams} 
         searchParams={resolvedSearchParams} 

@@ -68,7 +68,7 @@ export async function generateMetadata({ params }) {
     const description = `Practice this ${subjectLabel} question from ${examLabel} ${yearLabel} with step-by-step solution and video explanation. ${plainText}`;
     const image =
       question.questionImageURL ||
-      'https://res.cloudinary.com/dwmj6up6j/image/upload/v1752687380/rqtljy0wi1uzq3itqxoe.png';
+      `${SITE_URL}/maarulalogo.png`;
     const url = `${SITE_URL}/question/${id}`;
 
     return {
@@ -246,8 +246,24 @@ export default async function Page({ params, searchParams }) {
   const yearLabel = question.year || '';
   const questionNumber = question.questionNumber || id.slice(-6);
 
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Questions', item: `${SITE_URL}/questions` },
+      { '@type': 'ListItem', position: 3, name: examLabel, item: `${SITE_URL}/questions?exam=${encodeURIComponent(examLabel)}` },
+      { '@type': 'ListItem', position: 4, name: `Q. ${questionNumber}` },
+    ],
+  };
+
   return (
     <>
+      {/* ── Structured Data: BreadcrumbList ── */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* ── Structured Data: QAPage ── */}
       {jsonLd && (
         <script
@@ -296,7 +312,7 @@ export default async function Page({ params, searchParams }) {
             {/* Semantic header: h1 for primary content */}
             <header className={styles.questionHeader}>
               <h1 className={styles.questionH1} itemProp="name">
-                {examLabel} {yearLabel} — {subjectLabel} PYQ
+                {examLabel} {yearLabel} — {subjectLabel}{question.topic ? ` (${question.topic})` : ''} PYQ
               </h1>
               <span className={styles.questionMeta} aria-label="Exam metadata">
                 {examLabel} | {subjectLabel} | {yearLabel}

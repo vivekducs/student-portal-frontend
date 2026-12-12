@@ -19,7 +19,7 @@ import {
 import styles from "./QuestionLibraryPage.module.css";
 
 const SITE_URL = 'https://question.maarula.in';
-const DEFAULT_OG_IMAGE = `${SITE_URL}/og/maarula-question-bank.png`;
+const DEFAULT_OG_IMAGE = `${SITE_URL}/maarulalogo.png`;
 const absUrl = (path, query = '') => `${SITE_URL}${path}${query ? `?${query}` : ''}`;
 const sanitizePath = (p) => p.replace(/\/{2,}/g, '/');
 
@@ -510,70 +510,6 @@ const QuestionLibraryPage = ({ initialQuestions = [], initialTotalDocs = 0, init
   const nextPageUrl =
     showPrevNext && currentPage < totalPages ? absUrl(pathname, nextQuery.toString()) : null;
 
-  // Structured data (same as before)
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: absUrl('/') },
-      { '@type': 'ListItem', position: 2, name: 'Question Bank', item: absUrl('/questions') },
-    ],
-  };
-
-  const itemListSchema =
-    questions.length > 0
-      ? {
-        '@context': 'https://schema.org',
-        '@type': 'ItemList',
-        itemListElement: (questions.slice(0, 20) || []).map((q, idx) => ({
-          '@type': 'ListItem',
-          position: idx + 1 + (currentPage - 1) * limit,
-          url: absUrl(sanitizePath(`/question/${q?._id}`)),
-          name: (q?.questionText || 'Question').slice(0, 120),
-        })),
-      }
-      : null;
-
-  const webPageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'MCA Entrance PYQ Question Bank',
-    url: canonicalUrl,
-    description: pageDescription,
-    isPartOf: { '@type': 'WebSite', name: 'Maarula Classes', url: SITE_URL },
-  };
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'Are these questions updated for the latest NIMCET/CUET PG pattern?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes. We continuously update question tags and solutions to reflect the latest pattern and syllabus.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Do all questions have solutions or videos?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'All listed questions include detailed step-by-step solutions, and many also include short video explanations.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Can I filter by subject or specific topics?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Use the filters for exam and subject, and the search box for topics, keywords, or formula names.',
-        },
-      },
-    ],
-  };
-
   // Retry fetch (for error state)
   const retryFetch = () => {
     // Keep params same — trigger useEffect by nudging page param (or call fetch directly)
@@ -639,12 +575,6 @@ const QuestionLibraryPage = ({ initialQuestions = [], initialTotalDocs = 0, init
 
   return (
     <>
-      {/* Structured Data */}
-      <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
-      <script type="application/ld+json">{JSON.stringify(webPageSchema)}</script>
-      {itemListSchema && <script type="application/ld+json">{JSON.stringify(itemListSchema)}</script>}
-      <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
-
       {/* Hero / Intro */}
       <section className={styles.heroSection}>
         <h1>MCA Entrance <span>Previous Year Question Bank</span></h1>
