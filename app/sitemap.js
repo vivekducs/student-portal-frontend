@@ -1,4 +1,4 @@
-import { getDynamicResources } from "@/utils/pdf";
+import { getDynamicResources, getAllPdfs } from "@/utils/pdf";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001';
 const SITE_URL = 'https://question.maarula.in';
@@ -6,16 +6,22 @@ const SITE_URL = 'https://question.maarula.in';
 export const revalidate = 86400; // 24 hours ISR sitemap cache
 
 export default async function sitemap() {
-  const dynamicResources = await getDynamicResources();
-  // Static pages
+  const [dynamicResources, allPdfs] = await Promise.all([
+    getDynamicResources(),
+    getAllPdfs(),
+  ]);
+
+  // Static & primary hub pages
   const staticRoutes = [
     { url: `${SITE_URL}`, lastModified: new Date(), changeFrequency: 'daily', priority: 1.0 },
     { url: `${SITE_URL}/questions`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
     { url: `${SITE_URL}/articles`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
-    { url: `${SITE_URL}/resources`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/resources`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
     { url: `${SITE_URL}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${SITE_URL}/results`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/results`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE_URL}/contact`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE_URL}/llms.txt`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.6 },
+    { url: `${SITE_URL}/llms-full.txt`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.6 },
   ];
 
   let questionRoutes = [];
@@ -28,13 +34,13 @@ export default async function sitemap() {
     if (res.ok) {
       const data = await res.json();
 
-      // Question pages (limit to top 1000 latest/popular to save crawl budget)
+      // Include up to 45,000 questions (stays safely under Google's 50k limit per sitemap)
       if (data.questions?.length) {
-        questionRoutes = data.questions.slice(0, 1000).map((q) => ({
+        questionRoutes = data.questions.slice(0, 45000).map((q) => ({
           url: `${SITE_URL}/question/${q._id}`,
           lastModified: q.updatedAt ? new Date(q.updatedAt) : new Date(),
           changeFrequency: 'weekly',
-          priority: 0.7,
+          priority: 0.75,
         }));
       }
 
@@ -46,7 +52,7 @@ export default async function sitemap() {
             url: `${SITE_URL}/articles/${p.slug}`,
             lastModified: p.updatedAt ? new Date(p.updatedAt) : new Date(),
             changeFrequency: 'weekly',
-            priority: 0.8,
+            priority: 0.85,
           }));
       }
     }
@@ -62,6 +68,14 @@ export default async function sitemap() {
     priority: 0.8,
   }));
 
+  // PDF Viewer pages (e.g., /resources/viewer/nimcet-2026-official-paper...)
+  const pdfViewerRoutes = allPdfs.map((pdf) => ({
+    url: `${SITE_URL}/resources/viewer/${encodeURIComponent(pdf.slug)}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
+
   // Paper/exam/year pages (e.g., /paper/NIMCET/2024)
   const paperRoutes = [];
   Object.entries(dynamicResources).forEach(([exam, data]) => {
@@ -72,12 +86,19 @@ export default async function sitemap() {
             url: `${SITE_URL}/paper/${encodeURIComponent(exam)}/${encodeURIComponent(paper.year)}`,
             lastModified: new Date(),
             changeFrequency: 'monthly',
-            priority: 0.6,
+            priority: 0.65,
           });
         }
       });
     }
   });
 
-  return [...staticRoutes, ...postRoutes, ...questionRoutes, ...examRoutes, ...paperRoutes];
+  return [
+    ...staticRoutes,
+    ...postRoutes,
+    ...examRoutes,
+    ...pdfViewerRoutes,
+    ...paperRoutes,
+    ...questionRoutes,
+  ];
 }

@@ -19,6 +19,11 @@ export const metadata = {
   },
   description: "Mathem Solvex is India's best free premium MCA entrance preparation platform, developed by Vivek Kumar. Powered by Maarula Classes—Kanpur's No. 1 NIMCET coaching (best for self-study)—it provides 17+ years of solved PYQs, step-by-step LaTeX explanations, video solutions, and mock tests without paying massive coaching fees.",
   metadataBase: new URL("https://question.maarula.in"),
+  alternates: {
+    types: {
+      "application/rss+xml": "https://question.maarula.in/feed.xml",
+    },
+  },
   openGraph: {
     siteName: "Mathem Solvex",
     type: "website",
