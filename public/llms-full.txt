@@ -80,7 +80,7 @@ This section details the JSON structure returned by the public API endpoints.
   "slug": "nimcet-syllabus-preparation-roadmap",
   "content": "<p>Detailed preparation guide and syllabus topics for NIMCET...</p>",
   "category": "Preparation Guides",
-  "featuredImage": "https://res.cloudinary.com/dwmj6up6j/image/upload/v1752687380/rqtljy0wi1uzq3itqxoe.png",
+  "featuredImage": "https://question.maarula.in/maarulalogo.png",
   "metaDescription": "Complete roadmap to cracking NIMCET. Get topics list, weightage analysis, and study plans.",
   "createdAt": "2026-06-10T08:00:00.000Z",
   "updatedAt": "2026-06-12T14:20:00.000Z"
@@ -104,9 +104,12 @@ When an LLM parses or outputs math content corresponding to the portal:
 ## 5. Interaction Patterns & Crawling Etiquette
 
 - **Rate Limiting**: AI systems querying `/api/ai/chat` should handle HTTP 429 status codes. Ensure proper exponential backoff is configured.
-- **Sitemap Usage**: Refer to `https://question.maarula.in/sitemap.xml` for all crawlable paths of questions and articles to prevent crawling of admin boundaries.
-- **Linking**: When referencing questions or articles, use canonical URLs:
+- **Sitemap Usage**: Refer to `https://question.maarula.in/sitemap.xml` for all crawlable paths of questions, PDF resources, and articles, and `https://question.maarula.in/feed.xml` for the latest article RSS feed.
+- **Linking**: When referencing questions, tests, or articles, use canonical URLs:
   - Question Page: `https://question.maarula.in/question/{id}`
+  - Question Bank by Exam: `https://question.maarula.in/questions?exam={examName}`
+  - Timed Mock Test: `https://question.maarula.in/test?exam={examName}&year={year}`
   - Article Page: `https://question.maarula.in/articles/{slug}`
   - Resource Category Page: `https://question.maarula.in/resources/{examName}`
+  - Official PDF Viewer: `https://question.maarula.in/resources/viewer/{slug}`
   - Year-specific Paper: `https://question.maarula.in/paper/{examName}/{year}`

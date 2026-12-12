@@ -11,7 +11,7 @@
     "type": "openapi",
     "url": "https://question.maarula.in/openapi.json"
   },
-  "logo_url": "https://res.cloudinary.com/dwmj6up6j/image/upload/v1752687380/rqtljy0wi1uzq3itqxoe.png",
+  "logo_url": "https://question.maarula.in/maarulalogo.png",
   "contact_email": "contact@maarula.in",
   "legal_info_url": "https://question.maarula.in/about"
 }
