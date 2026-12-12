@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import api from "@/api";
 import MathPreview from '@/components/MathPreview';
+import SmartImage from '@/components/SmartImage';
 import useMathJax from '@/hooks/useMathJax';
 import styles from "./TestEnvironmentPage.module.css";
 import * as gtag from '@/lib/gtag';
@@ -531,7 +532,13 @@ const TestEnvironmentPage = () => {
 
                 {(fullQuestions[currentIndex]?.questionImageURL || questions[currentIndex]?.questionImageURL || fullQuestions[currentIndex]?.questionImage || questions[currentIndex]?.questionImage) && (
                   <div className={styles.qImage}>
-                    <img src={fullQuestions[currentIndex]?.questionImageURL || questions[currentIndex]?.questionImageURL || fullQuestions[currentIndex]?.questionImage || questions[currentIndex].questionImage} alt="Question" />
+                    <SmartImage
+                      src={fullQuestions[currentIndex]?.questionImageURL || questions[currentIndex]?.questionImageURL || fullQuestions[currentIndex]?.questionImage || questions[currentIndex].questionImage}
+                      alt="Question"
+                      width={800}
+                      height={450}
+                      style={{ maxWidth: '100%', width: 'auto', height: 'auto' }}
+                    />
                   </div>
                 )}
 
@@ -556,7 +563,16 @@ const TestEnvironmentPage = () => {
                         <span className={styles.optionLabel}>{String.fromCharCode(65 + idx)}</span>
                         <div className={styles.optionContent}>
                           <MathPreview latexString={typeof option === 'string' ? option : option?.text || ''} />
-                          {option?.imageURL && <img src={option.imageURL} alt="Option" className={styles.optionImage} />}
+                          {option?.imageURL && (
+                            <SmartImage
+                              src={option.imageURL}
+                              alt="Option"
+                              className={styles.optionImage}
+                              width={300}
+                              height={200}
+                              style={{ width: 'auto', height: 'auto', maxWidth: '100%' }}
+                            />
+                          )}
                         </div>
                         {isCorrectNode && <Check className={styles.correctIcon} size={24} />}
                       </button>
@@ -576,7 +592,13 @@ const TestEnvironmentPage = () => {
                             <p>No detailed explanation available. The correct option is highlighted above.</p>
                           )}
                           {fullQuestions[currentIndex]?.explanationImageURL && (
-                            <img src={fullQuestions[currentIndex].explanationImageURL} alt="Explanation" style={{maxWidth: '100%', borderRadius: 8, marginTop: 16}} />
+                            <SmartImage
+                              src={fullQuestions[currentIndex].explanationImageURL}
+                              alt="Explanation"
+                              width={800}
+                              height={450}
+                              style={{ maxWidth: '100%', width: 'auto', height: 'auto', borderRadius: 8, marginTop: 16 }}
+                            />
                           )}
                            {fullQuestions[currentIndex]?.videoURL && (
                              <div style={{marginTop: 16, height: 400}}>

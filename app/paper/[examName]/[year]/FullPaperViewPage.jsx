@@ -31,6 +31,7 @@ const formatVideoURL = (url) => {
 };
 import api from "@/api";
 import MathPreview from '@/components/MathPreview';
+import SmartImage from '@/components/SmartImage';
 import styles from "./FullPaperViewPage.module.css";
 
 // Predefined ordering for sections
@@ -255,10 +256,13 @@ const FullPaperViewPage = ({ initialQuestions = [] }) => {
               
               {/* Question Image (if any) */}
               {currentQ.questionImageURL && (
-                <img 
-                  src={currentQ.questionImageURL} 
-                  alt="Question Visual" 
-                  style={{maxWidth: '100%', borderRadius: 8, marginTop: 16}} 
+                <SmartImage
+                  src={currentQ.questionImageURL}
+                  alt="Question Visual"
+                  width={800}
+                  height={450}
+                  style={{ maxWidth: '100%', width: 'auto', height: 'auto', borderRadius: 8, marginTop: 16 }}
+                  loading="lazy"
                 />
               )}
 
@@ -285,10 +289,13 @@ const FullPaperViewPage = ({ initialQuestions = [] }) => {
                       <div className={styles.optionContent}>
                         {opt.text && <MathPreview latexString={opt.text} />}
                         {opt.imageURL && (
-                           <img 
-                            src={opt.imageURL} 
-                            alt={`Option ${getOptionLetter(idx)}`} 
-                            style={{maxWidth: '200px', display: 'block', marginTop: 8, borderRadius: 4}} 
+                           <SmartImage
+                            src={opt.imageURL}
+                            alt={`Option ${getOptionLetter(idx)}`}
+                            width={200}
+                            height={150}
+                            style={{ maxWidth: '200px', width: 'auto', height: 'auto', display: 'block', marginTop: 8, borderRadius: 4 }}
+                            loading="lazy"
                            />
                         )}
                       </div>
@@ -317,10 +324,13 @@ const FullPaperViewPage = ({ initialQuestions = [] }) => {
                     <p>No detailed explanation available for this question. The correct option is highlighted above.</p>
                   )}
                   {currentQ.explanationImageURL && (
-                    <img 
-                      src={currentQ.explanationImageURL} 
-                      alt="Solution Explanation" 
-                      style={{maxWidth: '100%', borderRadius: 8, marginTop: 16}} 
+                    <SmartImage
+                      src={currentQ.explanationImageURL}
+                      alt="Solution Explanation"
+                      width={800}
+                      height={450}
+                      style={{ maxWidth: '100%', width: 'auto', height: 'auto', borderRadius: 8, marginTop: 16 }}
+                      loading="lazy"
                     />
                   )}
                   {currentQ.videoURL && (

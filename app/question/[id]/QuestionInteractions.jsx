@@ -18,6 +18,7 @@ import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { Flag } from 'lucide-react';
 import ServerMathContent from '@/components/ServerMathContent';
+import SmartImage from '@/components/SmartImage';
 /* PERF: Removed dead reRenderMathJax import — KaTeX is server-rendered, no client re-rendering needed */
 import styles from './SingleQuestionPage.module.css';
 import * as gtag from '@/lib/gtag';
@@ -159,7 +160,15 @@ export default function QuestionInteractions({
                   <span>{opt.text}</span>
                 )}
                 {opt.imageURL && (
-                  <img src={opt.imageURL} alt={`Option ${String.fromCharCode(65 + idx)} diagram`} className={styles.optionImage} />
+                  <SmartImage
+                    src={opt.imageURL}
+                    alt={`Option ${String.fromCharCode(65 + idx)} diagram`}
+                    className={styles.optionImage}
+                    width={500}
+                    height={300}
+                    style={{ width: '100%', height: 'auto' }}
+                    loading="lazy"
+                  />
                 )}
               </div>
             </button>
@@ -228,10 +237,14 @@ export default function QuestionInteractions({
           <p>No text explanation available.</p>
         )}
         {question?.explanationImageURL && (
-          <img
+          <SmartImage
             src={question.explanationImageURL}
             alt="Explanation diagram"
             className={styles.mainImage}
+            width={800}
+            height={450}
+            style={{ width: '100%', height: 'auto' }}
+            loading="lazy"
           />
         )}
       </section>
