@@ -30,11 +30,14 @@ export async function generateMetadata({ searchParams }) {
   const filterDesc = descBits.length ? `Filtered by ${descBits.join(', ')}. ` : '';
   const description = `Practice 17 years of MCA entrance PYQs (NIMCET, CUET PG & more) with detailed solutions and video explanations across Mathematics, Computer Science, English, Logical Reasoning, and Aptitude. ${filterDesc}Search and filter to prepare smarter.`;
 
-  // Canonicalize base /questions or clean exam hub URLs; avoid infinite query permutations
-  const hasOnlyExamFilter = Boolean(exam && !subject && !year && !search && page <= 1);
-  const canonicalUrl = hasOnlyExamFilter
-    ? `https://question.maarula.in/questions?exam=${encodeURIComponent(exam)}`
-    : `https://question.maarula.in/questions`;
+  // Build self-referencing canonical URL for indexable filter & pagination views
+  const canonicalParams = new URLSearchParams();
+  if (exam) canonicalParams.set('exam', exam);
+  if (subject) canonicalParams.set('subject', subject);
+  if (year) canonicalParams.set('year', year);
+  if (page > 1) canonicalParams.set('page', String(page));
+  const canonicalQuery = canonicalParams.toString();
+  const canonicalUrl = `https://question.maarula.in/questions${canonicalQuery ? `?${canonicalQuery}` : ''}`;
   const image = "https://question.maarula.in/maarulalogo.png";
 
   return {
