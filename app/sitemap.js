@@ -15,6 +15,7 @@ export default async function sitemap() {
   const staticRoutes = [
     { url: `${SITE_URL}`, lastModified: new Date(), changeFrequency: 'daily', priority: 1.0 },
     { url: `${SITE_URL}/questions`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
+    { url: `${SITE_URL}/test`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}/articles`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
     { url: `${SITE_URL}/resources`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
     { url: `${SITE_URL}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
@@ -23,6 +24,20 @@ export default async function sitemap() {
     { url: `${SITE_URL}/llms.txt`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.6 },
     { url: `${SITE_URL}/llms-full.txt`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.6 },
   ];
+
+  const examHubNames = ['NIMCET', 'CUET PG', 'JAMIA', 'MAH-CET', 'AMU', 'VITMEE'];
+  const questionHubRoutes = examHubNames.map((exam) => ({
+    url: `${SITE_URL}/questions?exam=${encodeURIComponent(exam)}`,
+    lastModified: new Date(),
+    changeFrequency: 'daily',
+    priority: 0.85,
+  }));
+  const testHubRoutes = ['NIMCET', 'CUET PG'].map((exam) => ({
+    url: `${SITE_URL}/test?exam=${encodeURIComponent(exam)}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
 
   let questionRoutes = [];
   let postRoutes = [];
@@ -95,6 +110,8 @@ export default async function sitemap() {
 
   return [
     ...staticRoutes,
+    ...questionHubRoutes,
+    ...testHubRoutes,
     ...postRoutes,
     ...examRoutes,
     ...pdfViewerRoutes,

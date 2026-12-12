@@ -3,8 +3,8 @@ export default function robots() {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/questions?exam="],
-        disallow: ["/api/", "/admin/", "/test/", "/report-issue/", "/questions?*"],
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/report-issue/"],
       },
       {
         userAgent: [
@@ -25,7 +25,6 @@ export default function robots() {
         ],
         allow: [
           "/",
-          "/questions?exam=",
           "/llms.txt",
           "/llms-full.txt",
           "/.well-known/ai-plugin.json",
@@ -33,12 +32,12 @@ export default function robots() {
           "/sitemap.xml",
           "/feed.xml",
         ],
-        disallow: ["/api/", "/admin/", "/test/", "/report-issue/", "/questions?*"],
+        disallow: ["/api/", "/admin/", "/report-issue/"],
       },
       {
         userAgent: "Googlebot",
-        allow: ["/", "/questions?exam="],
-        disallow: ["/api/", "/admin/", "/test/", "/report-issue/", "/questions?*"],
+        allow: "/",
+        disallow: ["/api/", "/admin/", "/report-issue/"],
       },
     ],
     sitemap: "https://question.maarula.in/sitemap.xml",
