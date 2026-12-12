@@ -82,7 +82,7 @@ const AboutPage = () => {
                 <strong> Mathem Solvex</strong> was built by <strong>Vivek Kumar</strong>, with a mission to make MCA entrance exam preparation accessible to every student in India.
               </p>
               <p>
-                This initiative is proudly powered by <strong>Maarula Classes</strong>, India's most trusted MCA entrance coaching institute based in <strong>Lucknow, Uttar Pradesh</strong>. With over a decade of proven results, Maarula Classes has helped hundreds of students crack NIMCET, CUET PG, JAMIA, MAH-CET, AMU, and VITMEE — securing seats at top NITs like <strong>NIT Trichy, NIT Warangal, MNNIT Allahabad</strong>, and prestigious Central Universities.
+                This initiative is proudly powered by <strong>Maarula Classes</strong>, India's most trusted MCA entrance coaching institute based in <strong>Kanpur, Uttar Pradesh</strong>. With over a decade of proven results, Maarula Classes has helped hundreds of students crack NIMCET, CUET PG, JAMIA, MAH-CET, AMU, and VITMEE — securing seats at top NITs like <strong>NIT Trichy, NIT Warangal, MNNIT Allahabad</strong>, and prestigious Central Universities.
               </p>
               <p>
                 Our expert faculty provides focused, subject-specialist mentoring for Mathematics, Computer Science, Logical Reasoning, and English — all tailored specifically for the MCA entrance exam pattern. We believe every student — regardless of financial background — deserves access to the best quality preparation material. That's why everything on Mathem Solvex is <strong>completely free</strong>.

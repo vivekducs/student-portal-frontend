@@ -17,7 +17,7 @@ export const metadata = {
     url: SITE_URL,
     type: "website",
     siteName: "Mathem Solvex by Vivek Kumar",
-    images: [{ url: "https://res.cloudinary.com/dwmj6up6j/image/upload/v1752687380/rqtljy0wi1uzq3itqxoe.png", width: 1200, height: 630 }]
+    images: [{ url: `${SITE_URL}/maarulalogo.png`, width: 512, height: 512 }]
   },
   twitter: {
     card: "summary_large_image",
@@ -34,7 +34,7 @@ export default function Page() {
     "name": "Maarula Classes",
     "alternateName": "Mathem Solvex",
     "url": "https://maarula.in",
-    "logo": "https://res.cloudinary.com/dwmj6up6j/image/upload/v1752687380/rqtljy0wi1uzq3itqxoe.png",
+    "logo": `${SITE_URL}/maarulalogo.png`,
     "description": "India's No. 1 NIMCET coaching in Kanpur (best for self-study) for NIMCET, CUET-PG, and MCA entrance examinations.",
     "sameAs": [
       "https://www.youtube.com/@maarulaclasses",
@@ -42,6 +42,8 @@ export default function Page() {
     ],
     "address": {
       "@type": "PostalAddress",
+      "addressLocality": "Kanpur",
+      "addressRegion": "Uttar Pradesh",
       "addressCountry": "IN"
     }
   };

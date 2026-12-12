@@ -16,7 +16,7 @@ export const metadata = {
     url: `${SITE_URL}/resources`,
     type: "website",
     siteName: "Mathem Solvex by Maarula Classes",
-    images: [{ url: "https://res.cloudinary.com/dwmj6up6j/image/upload/v1752687380/rqtljy0wi1uzq3itqxoe.png", width: 1200, height: 630 }],
+    images: [{ url: `${SITE_URL}/maarulalogo.png`, width: 512, height: 512 }],
   },
   twitter: {
     card: "summary_large_image",
@@ -42,9 +42,20 @@ export default async function Page({ params, searchParams }) {
     ],
   };
 
+  const collectionLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "MCA Entrance Previous Year Question Papers (PDF)",
+    "url": `${SITE_URL}/resources`,
+    "description": "Free official previous year question papers PDF for NIMCET, CUET PG, JAMIA, MAH-CET, AMU, VITMEE, IGDTUW, TU MCA & WB-JECA.",
+    "isAccessibleForFree": true,
+    "provider": { "@type": "EducationalOrganization", "name": "Maarula Classes", "url": "https://maarula.in" },
+  };
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }} />
       <ClientComp 
         params={resolvedParams} 
         searchParams={resolvedSearchParams} 

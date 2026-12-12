@@ -44,6 +44,8 @@ export default function Page() {
     "email": "contact@maarula.in",
     "address": {
       "@type": "PostalAddress",
+      "addressLocality": "Kanpur",
+      "addressRegion": "Uttar Pradesh",
       "addressCountry": "IN",
     },
     "sameAs": [

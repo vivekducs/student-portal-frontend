@@ -15,7 +15,7 @@ export const metadata = {
     url: `${SITE_URL}/about`,
     type: "website",
     siteName: "Mathem Solvex by Maarula Classes",
-    images: [{ url: "https://res.cloudinary.com/dwmj6up6j/image/upload/v1752687380/rqtljy0wi1uzq3itqxoe.png", width: 1200, height: 630 }],
+    images: [{ url: `${SITE_URL}/maarulalogo.png`, width: 512, height: 512 }],
   },
   twitter: {
     card: "summary_large_image",

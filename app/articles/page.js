@@ -2,7 +2,7 @@ import ClientComp from "./ArticleListPage.jsx";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001';
 const SITE_URL = 'https://question.maarula.in';
-const SITE_LOGO = "https://res.cloudinary.com/dwmj6up6j/image/upload/v1752687380/rqtljy0wi1uzq3itqxoe.png";
+const SITE_LOGO = "https://question.maarula.in/maarulalogo.png";
 const POSTS_PER_PAGE = 13;
 
 function stripHtml(s = '') {
